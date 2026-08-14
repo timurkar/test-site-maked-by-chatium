@@ -9,7 +9,7 @@ const slides = [
   },
   {
     icon: 'fa-cube',
-    title: 'Shop N13',
+    title: "Maker's",
     subtitle: 'Ваш будущий магазин на платформе Chatium',
   },
   {

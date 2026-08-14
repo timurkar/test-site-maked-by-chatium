@@ -12,7 +12,7 @@ export const contactAdminRoute = app.get('/', async (ctx) => {
   return (
     <html>
       <head>
-        <title>Обращения — админка Shop N13</title>
+        <title>Обращения — админка Maker's</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Styles />
       </head>

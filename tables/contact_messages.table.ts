@@ -30,7 +30,7 @@ export const ContactMessagesTable = Heap.Table(
   },
   {
     customMeta: {
-      title: 'Обращения «Shop N13»',
+      title: "Обращения «Maker's»",
       description: 'Обращения с формы «Контакты»',
     },
   },

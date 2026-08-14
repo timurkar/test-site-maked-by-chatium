@@ -6,7 +6,7 @@ import AboutPage from './pages/AboutPage.vue'
 export const aboutRoute = app.get('/', async (ctx) => (
   <html>
     <head>
-      <title>О компании — Shop N13</title>
+      <title>О компании — Maker's</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <Styles />
     </head>
