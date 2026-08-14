@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import HeaderBar from '../components/HeaderBar.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import { contactCreateRoute } from '../api/contact/create'
+import { contactAdminRoute } from '../contact-admin'
 import { indexRoute } from '../index'
 
 const user = ctx.user
@@ -145,6 +146,14 @@ async function submit() {
             <p class="text-sm text-white/60">Пн–Пт, 10:00–19:00</p>
           </div>
         </div>
+
+        <!-- ссылка на админку — только для администратора -->
+        <a
+          v-if="user?.is('Admin')"
+          :href="contactAdminRoute.url()"
+          class="mt-8 inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/25 text-white/90 text-sm font-semibold rounded-full px-5 py-2.5 hover:bg-white/20 hover:text-white transition">
+          <i class="fa-solid fa-lock"></i>Панель управления обращениями
+        </a>
       </div>
     </section>
 
