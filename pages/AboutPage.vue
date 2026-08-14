@@ -35,7 +35,7 @@ const stats = [
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-gradient-to-br from-black via-gray-800 to-gray-500 text-white">
+  <div class="relative min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white">
     <HeaderBar />
 
     <!-- герой раздела -->

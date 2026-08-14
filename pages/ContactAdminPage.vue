@@ -50,7 +50,7 @@ async function removeMessage(m: any) {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-black via-gray-800 to-gray-500 text-white">
+  <div class="min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
