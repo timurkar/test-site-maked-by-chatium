@@ -5,7 +5,16 @@ import SiteFooter from '../components/SiteFooter.vue'
 import { contactCreateRoute } from '../api/contact/create'
 import { indexRoute } from '../index'
 
-const form = ref({ name: '', contact: '', message: '' })
+const user = ctx.user
+const fullName = user
+  ? user.displayName || [user.firstName, user.lastName].filter(Boolean).join(' ').trim()
+  : ''
+
+const form = ref({
+  name: fullName || '',
+  contact: user?.confirmedEmail || user?.confirmedPhone || '',
+  message: '',
+})
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
