@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import HeaderBar from '../components/HeaderBar.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import { contactCreateRoute } from '../api/contact/create'
+import { contactAdminRoute } from '../contact-admin'
 import { indexRoute } from '../index'
 
 const user = ctx.user
@@ -61,60 +62,60 @@ async function submit() {
     <!-- форма обращения -->
     <section class="relative pb-16 px-4 sm:px-6">
       <div class="max-w-2xl mx-auto">
-        <div v-if="sent" class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-10 text-center">
-          <span class="w-16 h-16 rounded-full bg-green-500/20 border border-green-400/40 flex items-center justify-center text-3xl mx-auto mb-5">
-            <i class="fa-solid fa-circle-check text-green-300"></i>
+        <div v-if="sent" class="rounded-3xl bg-white shadow-2xl p-10 text-center">
+          <span class="w-16 h-16 rounded-full bg-green-100 border-2 border-green-500 flex items-center justify-center text-3xl mx-auto mb-5">
+            <i class="fa-solid fa-circle-check text-green-600"></i>
           </span>
-          <h2 class="text-2xl font-extrabold mb-3">Сообщение отправлено!</h2>
-          <p class="text-white/75 mb-8">Мы получили ваше обращение и скоро свяжемся с вами.</p>
+          <h2 class="text-2xl font-extrabold text-gray-900 mb-3">Сообщение отправлено!</h2>
+          <p class="text-gray-500 mb-8">Мы получили ваше обращение и скоро свяжемся с вами.</p>
           <a
             :href="indexRoute.url()"
-            class="inline-flex items-center gap-2 bg-white text-purple-700 font-semibold rounded-full px-8 py-3 shadow-lg hover:bg-purple-50 transition">
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold rounded-full px-8 py-3 shadow-lg hover:opacity-90 transition">
             <i class="fa-solid fa-house"></i>На главную
           </a>
         </div>
 
-        <form v-else class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-8" @submit.prevent="submit">
+        <form v-else class="rounded-3xl bg-white shadow-2xl p-8 sm:p-10" @submit.prevent="submit">
           <div class="space-y-5">
             <div>
-              <label for="contact-name" class="block text-sm font-semibold text-white/85 mb-2">Ваше имя *</label>
+              <label for="contact-name" class="block text-sm font-semibold text-gray-700 mb-2">Ваше имя *</label>
               <input
                 id="contact-name"
                 v-model.trim="form.name"
                 type="text"
                 required
                 placeholder="Иван Петров"
-                class="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white placeholder-white/35 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30" />
+                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200" />
             </div>
             <div>
-              <label for="contact-value" class="block text-sm font-semibold text-white/85 mb-2">Email или телефон *</label>
+              <label for="contact-value" class="block text-sm font-semibold text-gray-700 mb-2">Email или телефон *</label>
               <input
                 id="contact-value"
                 v-model.trim="form.contact"
                 type="text"
                 required
                 placeholder="ivan@example.ru или +7 900 000-00-00"
-                class="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white placeholder-white/35 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30" />
+                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200" />
             </div>
             <div>
-              <label for="contact-message" class="block text-sm font-semibold text-white/85 mb-2">Сообщение *</label>
+              <label for="contact-message" class="block text-sm font-semibold text-gray-700 mb-2">Сообщение *</label>
               <textarea
                 id="contact-message"
                 v-model.trim="form.message"
                 rows="5"
                 required
                 placeholder="Чем можем помочь? Опишите задачу…"
-                class="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white placeholder-white/35 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30 resize-y"></textarea>
+                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 resize-y"></textarea>
             </div>
 
-            <p v-if="error" class="text-sm text-red-300">
+            <p v-if="error" class="text-sm text-red-600">
               <i class="fa-solid fa-triangle-exclamation mr-1"></i>{{ error }}
             </p>
 
             <button
               type="submit"
               :disabled="sending"
-              class="w-full inline-flex items-center justify-center gap-2 bg-white text-purple-700 font-semibold rounded-full px-8 py-3.5 shadow-lg hover:bg-purple-50 transition disabled:opacity-70">
+              class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold rounded-full px-8 py-3.5 shadow-lg shadow-purple-500/30 hover:opacity-90 hover:shadow-purple-500/50 transition disabled:opacity-60">
               <span v-if="!sending"><i class="fa-solid fa-paper-plane"></i>Отправить</span>
               <span v-else><i class="fa-solid fa-circle-notch fa-spin"></i>Отправляем…</span>
             </button>
@@ -145,6 +146,14 @@ async function submit() {
             <p class="text-sm text-white/60">Пн–Пт, 10:00–19:00</p>
           </div>
         </div>
+
+        <!-- ссылка на админку — только для администратора -->
+        <a
+          v-if="user?.is('Admin')"
+          :href="contactAdminRoute.url()"
+          class="mt-8 inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/25 text-white/90 text-sm font-semibold rounded-full px-5 py-2.5 hover:bg-white/20 hover:text-white transition">
+          <i class="fa-solid fa-lock"></i>Панель управления обращениями
+        </a>
       </div>
     </section>
 
