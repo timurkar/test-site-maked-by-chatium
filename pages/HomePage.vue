@@ -2,6 +2,7 @@
 import HeroBlock from '../components/HeroBlock.vue'
 import HeaderBar from '../components/HeaderBar.vue'
 import PricingSection from '../components/PricingSection.vue'
+import SiteFooter from '../components/SiteFooter.vue'
 </script>
 
 <template>
@@ -9,5 +10,6 @@ import PricingSection from '../components/PricingSection.vue'
     <HeaderBar />
     <HeroBlock />
     <PricingSection />
+    <SiteFooter />
   </div>
 </template>

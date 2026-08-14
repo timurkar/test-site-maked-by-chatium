@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import HeaderBar from '../components/HeaderBar.vue'
-import Logo from '../components/Logo.vue'
+import SiteFooter from '../components/SiteFooter.vue'
 import { indexRoute } from '../index'
 
 const values = [
@@ -100,11 +100,6 @@ const stats = [
     </section>
 
     <!-- футер -->
-    <footer class="relative border-t border-white/10 py-8 px-4 sm:px-6">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Logo />
-        <p class="text-sm text-white/50">© {{ new Date().getFullYear() }} Shop N1 · сделано на платформе Chatium</p>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </template>

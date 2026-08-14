@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Logo from './Logo.vue'
 import { aboutRoute } from '../about'
+import { contactsRoute } from '../contacts'
 </script>
 
 <template>
@@ -12,6 +13,11 @@ import { aboutRoute } from '../about'
           :href="aboutRoute.url()"
           class="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition">
           <i class="fa-solid fa-building-columns"></i>О компании
+        </a>
+        <a
+          :href="contactsRoute.url()"
+          class="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition">
+          <i class="fa-solid fa-envelope"></i>Контакты
         </a>
       </nav>
     </div>
