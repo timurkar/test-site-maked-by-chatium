@@ -6,7 +6,7 @@ import SiteFooter from '../components/SiteFooter.vue'
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600">
+  <div class="relative min-h-screen bg-black">
     <HeaderBar />
     <HeroBlock />
     <PricingSection />

@@ -40,7 +40,7 @@ async function submit() {
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white">
+  <div class="relative min-h-screen bg-black text-white">
     <HeaderBar />
 
     <!-- герой раздела -->
