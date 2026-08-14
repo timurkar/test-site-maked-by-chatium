@@ -18,7 +18,7 @@ async function save() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-black via-gray-800 to-gray-500 flex items-center justify-center px-4 py-8">
+  <div class="min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600 flex items-center justify-center px-4 py-8">
     <div class="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-10 max-w-md w-full">
       <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Профиль</h1>

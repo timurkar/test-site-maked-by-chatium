@@ -31,7 +31,7 @@ import { contactsRoute } from '../contacts'
       </div>
 
       <div class="mt-8 pt-6 border-t border-white/10 text-center sm:text-left">
-        <p class="text-sm text-white/50">© {{ new Date().getFullYear() }} Shop N1 · сделано на платформе Chatium</p>
+        <p class="text-sm text-white/50">© {{ new Date().getFullYear() }} Shop N13 · сделано на платформе Chatium</p>
       </div>
     </div>
   </footer>

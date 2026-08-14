@@ -35,7 +35,7 @@ const stats = [
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-gradient-to-br from-black via-gray-800 to-gray-500 text-white">
+  <div class="relative min-h-screen bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white">
     <HeaderBar />
 
     <!-- герой раздела -->
@@ -48,7 +48,7 @@ const stats = [
           Мы делаем онлайн-магазины простыми
         </h1>
         <p class="text-lg md:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
-          Shop N1 — это магазин, построенный на платформе Chatium. Мы берём
+          Shop N13 — это магазин, построенный на платформе Chatium. Мы берём
           проверенную технологию и собираем на ней торговые площадки: быстрый
           старт, встроенный хостинг, базы данных, CDN и приём платежей.
         </p>
